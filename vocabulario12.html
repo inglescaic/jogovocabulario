@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulário Essential</title>
+    <style>
+        /* CSS completo e otimizado - Design clean azul-claro */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        #game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 95%;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .screen {
+            padding: 30px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #2c5530;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+
+        .instructions {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background: #f0f8f0;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .lesson-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(76,175,80,0.4);
+        }
+
+        .lesson-btn.locked {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .lesson-btn.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .lesson-btn.starred::after {
+            content: '⭐⭐⭐';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 1.2em;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76,175,80,0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .question-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            color: #2c5530;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option-btn:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            background: #c8e6c9 !important;
+            border-color: #4caf50 !important;
+            animation: pulse 0.6s ease;
+        }
+
+        .option-btn.incorrect {
+            background: #ffcdd2 !important;
+            border-color: #f44336 !important;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .timer {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .timer.warning {
+            color: #ff9800;
+        }
+
+        .timer.danger {
+            color: #f44336;
+            animation: pulse 1s infinite;
+        }
+
+        .feedback {
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-pt);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 5px;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, gold, #ffd700);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .stars {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            .screen { padding: 20px; }
+            h1 { font-size: 1.8em; }
+            .lesson-grid { grid-template-columns: 1fr; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <!-- TELA INICIAL -->
+        <div id="start-screen" class="screen active">
+            <h1>🌟 Vocabulário Essential 🌟</h1>
+            <div class="instructions">
+                Aprenda inglês associando palavras às traduções! Ganhe pontos por acertos rápidos.
+            </div>
+            
+            <div class="score-board">
+                <div class="score-item">
+                    <div class="score-number" id="total-score">0</div>
+                    <div>Pontos Totais</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-number" id="high-score">0</div>
+                    <div>Recorde</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-number" id="lessons-complete">0/5</div>
+                    <div>Lições</div>
+                </div>
+            </div>
+
+            <div class="lesson-grid" id="lesson-grid">
+                <!-- Botões das lições gerados via JS -->
+            </div>
+
+            <button class="btn" onclick="showReviewMode()">Modo Revisão</button>
+            <button class="btn" onclick="resetProgress()">Resetar Progresso</button>
+        </div>
+
+        <!-- TELA DE LIÇÃO -->
+        <div id="lesson-screen" class="screen">
+            <button class="btn btn-danger" onclick="goBackToMenu()" style="position: absolute; top: 20px; left: 20px;">← Voltar</button>
+            
+            <h2 id="lesson-title"></h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="lesson-progress"></div>
+            </div>
+            <div class="score-board" style="justify-content: center;">
+                <div class="score-item">
+                    <div class="score-number" id="lesson-score">0</div>
+                    <div>Pontos da Lição</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-number" id="question-count">0/50</div>
+                    <div>Questões</div>
+                </div>
+            </div>
+
+            <div class="timer" id="timer">20s</div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-grid" id="options-grid"></div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+            <button class="btn" id="next-btn" onclick="nextQuestion()" style="position: absolute; top: 20px; right: 20px;;">Próxima</button>
+        </div>
+
+        <!-- TELA DE CERTIFICADO -->
+        <div id="certificate-screen" class="screen">
+            <div class="certificate">
+                <h1>🎉 CERTIFICADO 🎉</h1>
+                <div class="stars" id="final-stars"></div>
+                <h2>Parabéns! Você completou todas as lições!</h2>
+                <p>Pontuação Final: <span id="final-score" style="font-size: 2em; color: #d4af37;"></span></p>
+                <button class="btn" onclick="goBackToMenu()">Jogar Novamente</button>
+            </div>
+        </div>
+
+        <!-- MODO REVISÃO -->
+        <div id="review-screen" class="screen">
+            <button class="btn btn-danger" onclick="goBackToMenu()" style="position: absolute; top: 20px; left: 20px;">← Voltar</button>
+            <h2>📚 Modo Revisão - Flashcards</h2>
+            <div style="margin: 30px 0;">
+                <button class="btn" onclick="previousCard()">← Anterior</button>
+                <button class="btn" onclick="showAnswer()" id="answer-btn">Mostrar Tradução</button>
+                <button class="btn" onclick="nextCard()">Próxima →</button>
+            </div>
+            <div id="review-card" style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); font-size: 2.5em; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                Clique para começar!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // JAVASCRIPT COMPLETO - JOGO FUNCIONAL
+        // ========================================
+
+        // Dados das palavras por lição (TODAS as palavras solicitadas)
+        const lessonsData = {
+            1: [ // Pessoas e Família
+                {en: 'people', pt: 'pessoas'},
+                {en: 'man', pt: 'homem'},
+                {en: 'men', pt: 'homens'},
+                {en: 'boy', pt: 'menino'},
+                {en: 'boys', pt: 'meninos'},
+                {en: 'children', pt: 'crianças'},
+                {en: 'mother', pt: 'mãe'},
+                {en: 'father', pt: 'pai'},
+                {en: 'name', pt: 'nome'},
+                {en: 'mister', pt: 'senhor'},
+                {en: 'home', pt: 'casa'},
+                {en: 'house', pt: 'casa'},
+                {en: 'life', pt: 'vida'},
+                {en: 'head', pt: 'cabeça'},
+                {en: 'hand', pt: 'mão'},
+                {en: 'feet', pt: 'pés'},
+                {en: 'eyes', pt: 'olhos'},
+                {en: 'he', pt: 'ele'},
+                {en: 'she', pt: 'ela'},
+                {en: 'they', pt: 'eles'},
+                {en: 'them', pt: 'eles'},
+                {en: 'I', pt: 'eu'},
+                {en: 'you', pt: 'você'},
+                {en: 'me', pt: 'me, mim'},
+                {en: 'us', pt: 'nos'},
+                {en: 'we', pt: 'nós'},
+                {en: 'his', pt: 'dele'},
+                {en: 'her', pt: 'dela'},
+                {en: 'their', pt: 'deles, delas'},
+                {en: 'my', pt: 'meu, minha'},
+                {en: 'your', pt: 'seu, sua'},
+                {en: 'our', pt: 'nosso, nossa'},
+                {en: 'its', pt: 'dele, dela'},
+                {en: 'the', pt: 'o, a, os, as'},
+                {en: 'a', pt: 'um'},
+                {en: 'an', pt: 'um'}
+            ],
+            2: [ // Lugares e Mundo
+                {en: 'way', pt: 'modo'},
+                {en: 'place', pt: 'lugar'},
+                {en: 'land', pt: 'terra'},
+                {en: 'earth', pt: 'terra'},
+                {en: 'country', pt: 'país'},
+                {en: 'world', pt: 'mundo'},
+                {en: 'school', pt: 'escola'},
+                {en: 'side', pt: 'lado'},
+                {en: 'line', pt: 'linha, fila'},
+                {en: 'end', pt: 'final'},
+                {en: 'page', pt: 'página'},
+                {en: 'form', pt: 'forma'},
+                {en: 'kind', pt: 'tipo'},
+                {en: 'part', pt: 'parte'},
+                {en: 'parts', pt: 'partes, peças'},
+                {en: 'water', pt: 'água'},
+                {en: 'air', pt: 'ar'},
+                {en: 'light', pt: 'luz'},
+                {en: 'night', pt: 'noite'},
+                {en: 'in', pt: 'em'},
+                {en: 'on', pt: 'em'},
+                {en: 'at', pt: 'em'},
+                {en: 'to', pt: 'para'},
+                {en: 'from', pt: 'de'},
+                {en: 'into', pt: 'em'},
+                {en: 'under', pt: 'debaixo'},
+                {en: 'above', pt: 'acima'},
+                {en: 'below', pt: 'abaixo'},
+                {en: 'between', pt: 'entre'}
+            ],
+            3: [ // Ações e Verbos
+                {en: 'is', pt: 'é'},
+                {en: 'was', pt: 'foi'},
+                {en: 'are', pt: 'são'},
+                {en: 'be', pt: 'ser'},
+                {en: 'have', pt: 'ter'},
+                {en: 'had', pt: 'tinha'},
+                {en: 'were', pt: 'foram'},
+                {en: 'can', pt: 'pode'},
+                {en: 'said', pt: 'disse'},
+                {en: 'do', pt: 'fazer'},
+                {en: 'will', pt: 'vai'},
+                {en: 'would', pt: 'iria'},
+                {en: 'has', pt: 'tem'},
+                {en: 'could', pt: 'poderia'},
+                {en: 'make', pt: 'fazer'},
+                {en: 'been', pt: 'foi'},
+                {en: 'did', pt: 'fez'},
+                {en: 'find', pt: 'encontrar'},
+                {en: 'use', pt: 'usar'},
+                {en: 'know', pt: 'saber'},
+                {en: 'get', pt: 'obter'},
+                {en: 'go', pt: 'ir'},
+                {en: 'write', pt: 'escrever'},
+                {en: 'look', pt: 'olhar'},
+                {en: 'think', pt: 'pensar'},
+                {en: 'came', pt: 'veio'},
+                {en: 'come', pt: 'vir'},
+                {en: 'must', pt: 'deve'},
+                {en: 'does', pt: 'faz'},
+                {en: 'put', pt: 'colocar'},
+                {en: 'went', pt: 'foi'},
+                {en: 'tell', pt: 'dizer'},
+                {en: 'say', pt: 'dizer'},
+                {en: 'should', pt: 'deveria'},
+                {en: 'give', pt: 'dar'},
+                {en: 'read', pt: 'ler'},
+                {en: 'might', pt: 'poderia'},
+                {en: 'saw', pt: 'viu'},
+                {en: 'asked', pt: 'perguntou'},
+                {en: 'don’t', pt: 'não faça'},
+                {en: 'going', pt: 'vai'},
+                {en: 'want', pt: 'querer'},
+                {en: 'keep', pt: 'manter'},
+                {en: 'took', pt: 'levou'},
+                {en: 'began', pt: 'começou'},
+                {en: 'got', pt: 'obteve'},
+                {en: 'need', pt: 'necessitar'},
+                {en: 'let', pt: 'deixar'},
+                {en: 'being', pt: 'sendo'},
+                {en: 'see', pt: 'ver'},
+                {en: 'made', pt: 'feito'},
+                {en: 'may', pt: 'pode'},
+                {en: 'take', pt: 'pegar'},
+                {en: 'found', pt: 'encontrado'},
+                {en: 'set', pt: 'estabelecer'},
+                {en: 'looked', pt: 'olhou'},
+                {en: 'study', pt: 'estudar'},
+                {en: 'called', pt: 'chamou'}
+            ],
+            4: [ // Descrições e Adjetivos/Advérbios
+                {en: 'long', pt: 'extenso'},
+                {en: 'little', pt: 'pouco'},
+                {en: 'good', pt: 'bom'},
+                {en: 'new', pt: 'novo'},
+                {en: 'same', pt: 'mesmo'},
+                {en: 'right', pt: 'direito'},
+                {en: 'different', pt: 'diferente'},
+                {en: 'old', pt: 'velho, antigo'},
+                {en: 'great', pt: 'grande, ótimo'},
+                {en: 'small', pt: 'pequeno'},
+                {en: 'big', pt: 'grande'},
+                {en: 'own', pt: 'próprio'},
+                {en: 'last', pt: 'passado'},
+                {en: 'left', pt: 'esquerda'},
+                {en: 'large', pt: 'grande'},
+                {en: 'important', pt: 'importante'},
+                {en: 'enough', pt: 'suficiente'},
+                {en: 'second', pt: 'segunda'},
+                {en: 'first', pt: 'primeiro'},
+                {en: 'well', pt: 'bem'},
+                {en: 'next', pt: 'próximo'},
+                {en: 'live', pt: 'ao vivo'},
+                {en: 'high', pt: 'alta'},
+                {en: 'following', pt: 'seguinte'},
+                {en: 'used', pt: 'usado'},
+                {en: 'even', pt: 'igual'},
+                {en: 'when', pt: 'quando'},
+                {en: 'how', pt: 'como'},
+                {en: 'up', pt: 'para cima'},
+                {en: 'out', pt: 'fora'},
+                {en: 'then', pt: 'então, depois'},
+                {en: 'so', pt: 'tão, então'},
+                {en: 'no', pt: 'não'},
+                {en: 'not', pt: 'não'},
+                {en: 'now', pt: 'agora'},
+                {en: 'over', pt: 'superior, mais'},
+                {en: 'down', pt: 'baixo'},
+                {en: 'only', pt: 'apenas'},
+                {en: 'very', pt: 'muito'},
+                {en: 'just', pt: 'apenas'},
+                {en: 'where', pt: 'onde'},
+                {en: 'most', pt: 'mais'},
+                {en: 'too', pt: 'também'},
+                {en: 'also', pt: 'também'},
+                {en: 'around', pt: 'em torno de'},
+                {en: 'here', pt: 'aqui'},
+                {en: 'why', pt: 'por que'},
+                {en: 'away', pt: 'distância'},
+                {en: 'again', pt: 'novamente'},
+                {en: 'off', pt: 'fora'},
+                {en: 'still', pt: 'ainda'},
+                {en: 'never', pt: 'nunca'},
+                {en: 'often', pt: 'muitas vezes'},
+                {en: 'together', pt: 'juntos'},
+                {en: 'once', pt: 'uma vez'},
+                {en: 'sometimes', pt: 'às vezes'},
+                {en: 'far', pt: 'longe'},
+                {en: 'back', pt: 'de volta'},
+                {en: 'always', pt: 'sempre'}
+            ],
+            5: [ // Coisas e Conceitos
+                {en: 'time', pt: 'tempo'},
+                {en: 'words', pt: 'palavras'},
+                {en: 'word', pt: 'palavra'},
+                {en: 'work', pt: 'trabalho'},
+                {en: 'things', pt: 'coisas'},
+                {en: 'years', pt: 'anos'},
+                {en: 'year', pt: 'ano'},
+                {en: 'times', pt: 'vezes'},
+                {en: 'number', pt: 'número'},
+                {en: 'sound', pt: 'som'},
+                {en: 'food', pt: 'comida'},
+                {en: 'animals', pt: 'animais'},
+                {en: 'thought', pt: 'pensamento'},
+                {en: 'show', pt: 'show'},
+                {en: 'story', pt: 'história'},
+                {en: 'help', pt: 'ajuda'},
+                {en: 'as', pt: 'como'},
+                {en: 'of', pt: 'de'},
+                {en: 'for', pt: 'para'},
+                {en: 'with', pt: 'com'},
+                {en: 'by', pt: 'por'},
+                {en: 'about', pt: 'sobre'},
+                {en: 'like', pt: 'como'},
+                {en: 'after', pt: 'depois'},
+                {en: 'through', pt: 'através'},
+                {en: 'before', pt: 'antes'},
+                {en: 'along', pt: 'junto'},
+                {en: 'until', pt: 'até'},
+                {en: 'without', pt: 'sem'},
+                {en: 'and', pt: 'e'},
+                {en: 'or', pt: 'ou'},
+                {en: 'but', pt: 'mas'},
+                {en: 'if', pt: 'se'},
+                {en: 'than', pt: 'que'},
+                {en: 'because', pt: 'porque'},
+                {en: 'while', pt: 'enquanto'},
+                {en: 'what', pt: 'o que'},
+                {en: 'all', pt: 'todos'},
+                {en: 'which', pt: 'que'},
+                {en: 'each', pt: 'cada'},
+                {en: 'some', pt: 'alguns'},
+                {en: 'these', pt: 'esses'},
+                {en: 'those', pt: 'aqueles'},
+                {en: 'who', pt: 'quem'},
+                {en: 'another', pt: 'outro'},
+                {en: 'something', pt: 'algo'},
+                {en: 'both', pt: 'ambos'},
+                {en: 'that', pt: 'aquele, isso, aquilo, que'},
+                {en: 'this', pt: 'este, isto'},
+                {en: 'him', pt: 'ele'},
+                {en: 'such', pt: 'tanto, tal'},
+                {en: 'every', pt: 'cada'},
+                {en: 'many', pt: 'muitos'},
+                {en: 'more', pt: 'mais'},
+                {en: 'much', pt: 'muito'},
+                {en: 'any', pt: 'qualquer'},
+                {en: 'other', pt: 'outros'}
+            ]
+        };
+
+        // Estado do jogo
+        let currentLesson = 1;
+        let currentQuestion = 0;
+        let lessonScore = 0;
+        let totalScore = 0;
+        let highScore = 0;
+        let lessonProgress = {};
+        let currentWord = null;
+        let timerInterval = null;
+        let timeLeft = 20;
+        let reviewIndex = 0;
+        let allWords = []; // Para modo revisão
+
+        // Inicialização
+        function initGame() {
+            loadProgress();
+            createLessonButtons();
+            updateScoreBoard();
+            createAllWordsForReview();
+        }
+
+        // Carregar progresso do localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('vocab-essential');
+            if (saved) {
+                const data = JSON.parse(saved);
+                totalScore = data.totalScore || 0;
+                highScore = data.highScore || 0;
+                lessonProgress = data.lessonProgress || {};
+            }
+        }
+
+        // Salvar progresso
+        function saveProgress() {
+            localStorage.setItem('vocab-essential', JSON.stringify({
+                totalScore,
+                highScore: Math.max(highScore, totalScore),
+                lessonProgress
+            }));
+        }
+
+        // Criar botões das lições
+        function createLessonButtons() {
+            const grid = document.getElementById('lesson-grid');
+            grid.innerHTML = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'lesson-btn';
+                btn.textContent = `Lição ${i}: ${getLessonName(i)}`;
+                btn.onclick = () => startLesson(i);
+                
+                // Verificar se está destravada
+                if (i === 1 || lessonProgress[i-1]?.completed) {
+                    if (lessonProgress[i-1]?.stars >= 3) {
+                        btn.classList.add('starred');
+                    }
+                } else {
+                    btn.classList.add('locked');
+                    btn.title = 'Complete a lição anterior!';
+                }
+                
+                grid.appendChild(btn);
+            }
+        }
+
+        // Nomes das lições
+        function getLessonName(lessonNum) {
+            const names = [
+                'Pessoas e Família',
+                'Lugares e Mundo', 
+                'Ações e Verbos',
+                'Descrições',
+                'Coisas e Conceitos'
+            ];
+            return names[lessonNum - 1];
+        }
+
+        // Iniciar lição
+        function startLesson(lessonNum) {
+            if (lessonNum > 1 && !lessonProgress[lessonNum-2]?.completed) {
+                alert('Complete a lição anterior primeiro!');
+                return;
+            }
+            
+            currentLesson = lessonNum;
+            currentQuestion = 0;
+            lessonScore = lessonProgress[lessonNum-1]?.score || 0;
+            
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('lesson-screen').classList.add('active');
+            document.getElementById('lesson-title').textContent = `Lição ${lessonNum}: ${getLessonName(lessonNum)}`;
+            
+            nextQuestion();
+        }
+
+        // Próxima pergunta
+        function nextQuestion() {
+            currentQuestion++;
+            document.getElementById('question-count').textContent = `${currentQuestion}/50`;
+            
+            if (currentQuestion > 50) {
+                finishLesson();
+                return;
+            }
+            
+            // Reset UI
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('options-grid').innerHTML = '';
+            clearInterval(timerInterval);
+            
+            // Selecionar palavra aleatória da lição
+            const words = lessonsData[currentLesson];
+            currentWord = words[Math.floor(Math.random() * words.length)];
+            
+            // Criar pergunta multiple-choice
+            createMultipleChoice();
+            
+            // Iniciar timer
+            timeLeft = 20;
+            updateTimer();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showFeedback(false, '⏰ Tempo esgotado!');
+                }
+            }, 1000);
+        }
+
+        // Criar opções multiple-choice
+        function createMultipleChoice() {
+            const options = [currentWord.pt];
+            const allTranslations = lessonsData[currentLesson].map(w => w.pt);
+            
+            // Adicionar 3 incorretas
+            while (options.length < 4) {
+                const randomTrans = allTranslations[Math.floor(Math.random() * allTranslations.length)];
+                if (!options.includes(randomTrans)) {
+                    options.push(randomTrans);
+                }
+            }
+            
+            // Embaralhar
+            options.sort(() => Math.random() - 0.5);
+            
+            const questionText = document.getElementById('question-text');
+            questionText.innerHTML = `<span class="tooltip"${currentWord.pt}">${currentWord.en}</span> significa?`;
+            
+            const grid = document.getElementById('options-grid');
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(option);
+                grid.appendChild(btn);
+            });
+        }
+
+        // Selecionar resposta
+        function selectAnswer(selected) {
+            clearInterval(timerInterval);
+            const isCorrect = selected === currentWord.pt;
+            
+            // Feedback visual
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                if (btn.textContent === currentWord.pt) {
+                    btn.classList.add('correct');
+                } else if (btn.textContent === selected) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            // Pontuação com bônus de tempo
+            const timeBonus = Math.floor(timeLeft * 5);
+            const points = isCorrect ? 100 + timeBonus : 0;
+            if (isCorrect) lessonScore += points;
+            
+            showFeedback(isCorrect, isCorrect ? 
+                `✅ Correto! +${points} pts (${currentWord.pt})` : 
+                `❌ Errado! É "${currentWord.pt}"`);
+            
+            totalScore += points;
+            updateScoreBoard();
+        }
+
+        // Mostrar feedback
+        function showFeedback(isCorrect, message) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.style.display = 'block';
+            
+            // Som
+            playSound(isCorrect ? 'ding' : 'buzz');
+            
+            // Pronúncia
+            if (isCorrect) speakWord(currentWord.en);
+            
+            document.getElementById('next-btn').style.display = 'inline-block';
+            updateProgressBar();
+        }
+
+        // Atualizar barra de progresso
+        function updateProgressBar() {
+            const progress = Math.min((currentQuestion / 50) * 100, 100);
+            document.getElementById('lesson-progress').style.width = progress + '%';
+        }
+
+        // Atualizar timer
+        function updateTimer() {
+            const timerEl = document.getElementById('timer');
+            timerEl.textContent = `${timeLeft}s`;
+            
+            if (timeLeft <= 5) {
+                timerEl.className = 'timer danger';
+            } else if (timeLeft <= 10) {
+                timerEl.className = 'timer warning';
+            } else {
+                timerEl.className = 'timer';
+            }
+        }
+
+        // Finalizar lição
+        function finishLesson() {
+            const percent = (lessonScore / 5000) * 100; // 50 questões x 100pts
+            const stars = percent >= 80 ? 3 : percent >= 60 ? 2 : percent >= 40 ? 1 : 0;
+            
+            lessonProgress[currentLesson-1] = {
+                score: lessonScore,
+                completed: true,
+                stars,
+                percent: Math.round(percent)
+            };
+            
+            saveProgress();
+            createLessonButtons();
+            
+            if (Object.values(lessonProgress).every(p => p?.completed)) {
+                showCertificate();
+            } else {
+                alert(`Lição ${currentLesson} completa! ⭐${stars}/3 (${Math.round(percent)}%)`);
+                goBackToMenu();
+            }
+        }
+
+        // Mostrar certificado
+        function showCertificate() {
+            document.getElementById('lesson-screen').classList.remove('active');
+            document.getElementById('certificate-screen').classList.add('active');
+            
+            const totalStars = Object.values(lessonProgress).reduce((sum, p) => sum + p.stars, 0);
+            document.getElementById('final-stars').textContent = '⭐'.repeat(totalStars);
+            document.getElementById('final-score').textContent = totalScore;
+        }
+
+        // Navegação
+        function goBackToMenu() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('start-screen').classList.add('active');
+            createLessonButtons();
+        }
+
+        // Modo revisão
+        function showReviewMode() {
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('review-screen').classList.add('active');
+            reviewIndex = 0;
+            showReviewCard();
+        }
+
+        function createAllWordsForReview() {
+            allWords = [];
+            Object.values(lessonsData).forEach(lesson => {
+                allWords.push(...lesson);
+            });
+            allWords.sort(() => Math.random() - 0.5);
+        }
+
+        function showReviewCard() {
+            if (allWords[reviewIndex]) {
+                const word = allWords[reviewIndex];
+                document.getElementById('review-card').innerHTML = 
+                    `<span class="tooltip" data-pt="${word.pt}" style="cursor: pointer;" onclick="speakWord('${word.en}')">${word.en}</span>`;
+                document.getElementById('answer-btn').textContent = 'Mostrar Tradução';
+            }
+        }
+
+        function showAnswer() {
+            const word = allWords[reviewIndex];
+            document.getElementById('review-card').innerHTML = 
+                `<strong>${word.en}</strong><br><span style="color: #4caf50; font-size: 1.2em;">${word.pt}</span>`;
+            document.getElementById('answer-btn').textContent = 'Esconder';
+        }
+
+        function nextCard() {
+            reviewIndex = (reviewIndex + 1) % allWords.length;
+            showReviewCard();
+        }
+
+        function previousCard() {
+            reviewIndex = (reviewIndex - 1 + allWords.length) % allWords.length;
+            showReviewCard();
+        }
+
+        // Sons simples via Web Audio API
+        function playSound(type) {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'ding') {
+                oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+            } else {
+                oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            }
+            
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.5);
+        }
+
+        // Fala via Speech Synthesis
+        function speakWord(word) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Atualizar scoreboard
+        function updateScoreBoard() {
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('high-score').textContent = highScore;
+            document.getElementById('lesson-score').textContent = lessonScore;
+            const completed = Object.values(lessonProgress).filter(p => p?.completed).length;
+            document.getElementById('lessons-complete').textContent = `${completed}/5`;
+        }
+
+        // Resetar progresso
+        function resetProgress() {
+            if (confirm('Tem certeza? Perderá todo o progresso!')) {
+                localStorage.removeItem('vocab-essential');
+                lessonProgress = {};
+                totalScore = 0;
+                highScore = 0;
+                lessonScore = 0;
+                updateScoreBoard();
+                createLessonButtons();
+            }
+        }
+
+        // Inicializar jogo quando carregar
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
